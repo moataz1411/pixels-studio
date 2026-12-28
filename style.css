@@ -1,0 +1,39 @@
+*{
+    padding:0;
+    margin:0;
+    box-sizing:border-box;
+    font-family:'Pixelify Sans', sans-serif ;
+}
+body{
+    background: linear-gradient(90deg,#8b019d,#c311e3,#e306c2);
+}
+.wrap{
+    background-color: #ffffff;
+    width:860px;
+    position:absolute;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    border-radius: 10px;
+}
+label{
+    display:block;
+}
+span{
+    position: relative;
+    font-size: 22px;
+    bottom:-1px;
+}
+.option-wrap{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap:10px;
+}
+button{
+    background: linear-gradient(90deg,#8b019d,#c311e3,#e306c2);
+    border: none;
+    border-radius: 8px;
+    padding: 5px;
+}
