@@ -10,29 +10,41 @@
   <link rel="stylesheet" href="style.css" >
     </head>
     <body>
+        <header>PIXELS-FACTORY</header>
         <div class="wrap">
             <div class="option">
                 <div class="option-wrap">
                     <div class="slider">
                     <label for="width-range">Grid-Width</label>
-                    <input type="range" id="width-range" min="1" max="35"></div>
-                    <span id="width-value">0</span>
+                    <input type="range" id="width-range" min="1" max="35" value="16">
+                    <span id="width-value">16</span>
                     </div>
                     <div class="slider">
                         <label for="height-range">Grid-Height</label>
-                        <input type="range" id="height-range" min="1" max="35"></div>
-                        <span id =height-value>0</span>
+                        <input type="range" id="height-range" min="1" max="35" value="16">
+                        <span id ="height-value">16</span>
                     </div>
                 </div>
                 <div class="option-wrap">
                     <button id="submit">Create ur Grid</button>
                     <button id="clear">Clear ur Grid</button>
-                    <input type="color" id="colorinput">
+                    <input type="color" id="colorinput" value="#000000">
                     <button id="erase">Erase</button>
                     <button id="paint">Paint</button>
                     </div>
+                <div class="extra-option">
+                    <button id="undo">Undo</button>
+                    <button id="redo">Redo</button>
+                    <button id="download">Download</button>
+                    <button id="mute">Sound On</button>
                 </div>
-                <div class="container"></div>
+                </div>
+                <div class="canvas">
+                    <div class="canvas-title">
+                        <h2>Your Space </h2>
+                        </div>
+                <div class="container" id="canvas"></div>
             </div>
+            <script src="script.js"></script>
                     </body> 
                     </html>   

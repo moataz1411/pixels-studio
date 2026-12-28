@@ -6,14 +6,14 @@
 }
 body{
     background: linear-gradient(90deg,#8b019d,#c311e3,#e306c2);
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 .wrap{
     background-color: #ffffff;
     width:860px;
-    position:absolute;
-    display:flex;
-    justify-content: center;
-    align-items: center;
     padding: 40px 20px;
     border-radius: 10px;
 }
@@ -36,4 +36,78 @@ button{
     border: none;
     border-radius: 8px;
     padding: 5px;
+}
+header{
+    position: absolute;
+    top: 20px;
+    font-size: 40px;
+    font-weight: 750;
+    color: wheat;
+    letter-spacing: 2.5px;
+}
+.wrap{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 70px;
+}
+.option{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.slider{display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+label{
+    font-size: 20px;
+    font-weight: 600;
+}
+input[type="range"]{
+    width: 100%;
+    cursor: pointer;
+}
+button{
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+button:hover{
+    transform: translateY(-3px);
+}
+input[type="color"]{
+    width:45px;
+    height:35px;
+    border: none;
+    cursor: pointer;
+}
+.canvas{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.canvas-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.canvas-title h2{
+    font-size: 25px;
+}
+.container{
+    width: 100%;
+    display: grid;
+    max-width: 600px;
+    background-color: white;
+    aspect-ratio: 1/1;
+    margin: auto;
+    overflow: hidden;
+    border: 2px solid #8b019d;
+}
+.cell{
+    cursor: crosshair;
+    border: 1px solid #e2e1e1;
 }
