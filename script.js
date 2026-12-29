@@ -20,6 +20,11 @@ gridwidth.addEventListener("input",function(){
 gridheight.addEventListener("input",function(){
     heightvalue.textContent=gridheight.value;
 });
+let audiocue=new Audio("my voice.mp3")
+function playsound(){
+    audiocue.currentTime=0;
+    audiocue.play();
+}
 function createGrid(){
     let width=Number(gridwidth.value);
     let height=Number(gridheight.value);
@@ -96,6 +101,7 @@ gridbutton.addEventListener("click",function(){
     undofunc=[];
     redofunc=[];
     saveToLocalStorage();
+    playsound();
 });
 clearGridButton.addEventListener("click",function(){
     savestate();
@@ -104,20 +110,25 @@ clearGridButton.addEventListener("click",function(){
         cell.style.backgroundColor="white"
     });
     saveToLocalStorage();
+    playsound();
 });
 erasebutton.addEventListener("click",function(){
     CurrentMode="erase";
+    playsound();
 });
 paintbutton.addEventListener("click",function(){
     CurrentMode="paint";
+    playsound();
 });
 undobutton.addEventListener("click",function(){
     undo();
     saveToLocalStorage();
+    playsound();
 });
 redobutton.addEventListener("click",function(){
     redo();
     saveToLocalStorage();
+    playsound();
 });
 function saveToLocalStorage(){
     let cells=document.querySelectorAll(".cell");
