@@ -10,8 +10,10 @@ let widthvalue=document.getElementById("width-value");
 let heightvalue=document.getElementById("height-value");
 let CurrentMode="paint";
 let isDrawing=false;
-let undo=[];
-let redo=[];
+let undobutton=document.getElementById("undo");
+let redobutton=document.getElementById("redo")
+let undofunc=[];
+let redofunc=[];
 gridwidth.addEventListener("input",function(){
     widthvalue.textContent=gridwidth.value;
 });
@@ -31,6 +33,7 @@ function createGrid(){
         cell.addEventListener("pointerdown",function(event){
             event.preventDefault();
             isDrawing=true;
+            savestate();
             draw(cell);
         });
         cell.addEventListener("pointerenter",function(){
@@ -47,18 +50,60 @@ function draw(cell){
     }else if(CurrentMode==="erase"){
         cell.style.backgroundColor="white";
     }
+    saveToLocalStorage();
+}
+function savestate(){
+    let cells=document.querySelectorAll(".cell");
+    let currentstate=Array.from(cells).map(function(cell){
+        return cell.style.backgroundColor;
+    });
+    undofunc.push(currentstate);
+    redofunc=[];
+}
+function undo(){
+    if(undofunc.length===0){
+        return;
+    }
+    let cells=document.querySelectorAll(".cell");
+    let currentstate=Array.from(cells).map(function(cell){
+        return cell.style.backgroundColor;
+    });
+    redofunc.push(currentstate);
+    let previousstate=undofunc.pop();
+    cells.forEach(function(cell,index){
+        cell.style.backgroundColor=previousstate[index];
+    });
+}
+function redo(){
+    if(redofunc.length===0){
+        return;
+    }
+    let cells=document.querySelectorAll(".cell");
+    let currentstate=Array.from(cells).map(function(cell){
+        return cell.style.backgroundColor;
+    });
+    undofunc.push(currentstate);
+    let nextstate=redofunc.pop();
+    cells.forEach(function(cell,index){
+        cell.style.backgroundColor=nextstate[index];
+    });
 }
 window.addEventListener("pointerup",function(){
     isDrawing=false;
 });
 gridbutton.addEventListener("click",function(){
     createGrid();
+    undofunc=[];
+    redofunc=[];
+    saveToLocalStorage();
 });
 clearGridButton.addEventListener("click",function(){
+    savestate();
     let cells=document.querySelectorAll(".cell");
     cells.forEach(function(cell){
         cell.style.backgroundColor="white"
     });
+    saveToLocalStorage();
 });
 erasebutton.addEventListener("click",function(){
     CurrentMode="erase";
@@ -66,4 +111,47 @@ erasebutton.addEventListener("click",function(){
 paintbutton.addEventListener("click",function(){
     CurrentMode="paint";
 });
-createGrid();
+undobutton.addEventListener("click",function(){
+    undo();
+    saveToLocalStorage();
+});
+redobutton.addEventListener("click",function(){
+    redo();
+    saveToLocalStorage();
+});
+function saveToLocalStorage(){
+    let cells=document.querySelectorAll(".cell");
+    let griddata=Array.from(cells).map(function(cell){
+        return cell.style.backgroundColor;
+    });
+    localStorage.setItem("pixelart",JSON.stringify(griddata));
+    localStorage.setItem("gridwidth",gridwidth.value);
+    localStorage.setItem("gridheight",gridheight.value);
+    localStorage.setItem("color",colorbutton.value);
+}
+function loadFromLocalStorage(){
+    let savewidth=localStorage.getItem("gridwidth");
+    let saveheight=localStorage.getItem("gridheight");
+    let savecolor=localStorage.getItem("color");
+    let saveart=localStorage.getItem("pixelart");
+    if(savewidth && saveheight){
+        gridwidth.value=savewidth;
+        gridheight.value=saveheight;
+        widthvalue.textContent=savewidth;
+        heightvalue.textContent=saveheight;
+    }
+    if(savecolor){
+        colorbutton.value=savecolor;
+    }
+    createGrid();
+    if(saveart){
+        let pixelart=JSON.parse(saveart);
+        let cells=document.querySelectorAll(".cell");
+         if(pixelart.length===cells.length){
+            cells.forEach(function(cell,index){
+                cell.style.backgroundColor=pixelart[index];
+    });
+         }
+        }
+    }
+    loadFromLocalStorage();
